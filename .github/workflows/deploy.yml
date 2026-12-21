@@ -1,0 +1,48 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+# Nothing is allowed by default. The job below asks for only what it needs.
+permissions: {}
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # lets AWS confirm this run came from this repo
+
+    steps:
+      # Actions are pinned to exact commits so they can't change underneath us.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+          mask-aws-account-id: true
+
+      - name: Upload the site
+        env:
+          SITE_BUCKET: ${{ secrets.SITE_BUCKET }}
+        run: |
+          aws s3 sync site "s3://$SITE_BUCKET" --exclude "*.html" --cache-control "public, max-age=3600" --no-progress
+          aws s3 sync site "s3://$SITE_BUCKET" --exclude "*" --include "*.html" --cache-control "no-cache" --no-progress
+          aws s3 sync site "s3://$SITE_BUCKET" --delete --size-only --no-progress
+
+      - name: Refresh the CloudFront cache
+        env:
+          DISTRIBUTION_ID: ${{ secrets.DISTRIBUTION_ID }}
+        run: aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*" --query Invalidation.Status --output text
