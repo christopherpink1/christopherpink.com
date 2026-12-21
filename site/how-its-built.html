@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How this site is built | Christopher Pink</title>
+<meta name="description" content="How christopherpink.com runs on AWS: Terraform, a private S3 bucket behind CloudFront, keyless deploys from GitHub Actions and strict security headers.">
+<link rel="canonical" href="https://christopherpink.com/how-its-built.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Christopher Pink">
+<meta property="og:url" content="https://christopherpink.com/how-its-built.html">
+<meta property="og:title" content="How this site is built | Christopher Pink">
+<meta property="og:description" content="Terraform, private S3, CloudFront and keyless deploys from GitHub Actions. A+ on Mozilla's HTTP Observatory.">
+<meta property="og:image" content="https://christopherpink.com/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="how.css">
+</head>
+<body class="how">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Site"><div class="in">
+  <a class="brand" href="/">Christopher Pink</a>
+  <div class="links"><a href="/">Home</a><a href="https://github.com/christopherpink1/christopherpink.com" target="_blank" rel="noopener noreferrer">Code</a><a class="cta" href="https://calendar.app.google/XmXYRoMnPFPt65R2A" target="_blank" rel="noopener noreferrer">Book a call</a></div>
+</div></nav>
+
+<header class="lead"><div class="in">
+  <h1>How this site is built</h1>
+  <p>A static site on AWS, written in Terraform and published from GitHub. Every piece is something I would defend in a design review, so here is what I chose and why.</p>
+  <a class="score" href="https://developer.mozilla.org/en-US/observatory/analyze?host=christopherpink.com" target="_blank" rel="noopener noreferrer"><strong>A+</strong><span>Mozilla HTTP Observatory<br>12 of 12 tests passed. See the live scan</span></a>
+</div></header>
+
+<main id="main">
+<section class="flow"><div class="in">
+  <h2>Two paths through the system</h2>
+  <h3>When someone visits</h3>
+  <ol class="path">
+    <li><b>Visitor</b><span>Any browser, anywhere</span></li>
+    <li><b>Route 53</b><span>DNS for the domain</span></li>
+    <li><b>CloudFront</b><span>HTTPS, security headers, caching close to the visitor</span></li>
+    <li><b>S3</b><span>Private bucket. Only this CloudFront distribution can read it</span></li>
+  </ol>
+  <h3>When I publish a change</h3>
+  <ol class="path">
+    <li><b>Push to main</b><span>On GitHub</span></li>
+    <li><b>GitHub Actions</b><span>Runs the deploy</span></li>
+    <li><b>Short-lived token</b><span>Issued through OIDC. No stored AWS keys</span></li>
+    <li><b>Deploy role</b><span>Can upload files and refresh the cache. Nothing else</span></li>
+  </ol>
+  <p class="note">Terraform builds all of it. Its state lives in a private, versioned S3 bucket, so every change is planned, reviewed and repeatable.</p>
+</div></section>
+
+<section class="choices"><div class="in">
+  <h2>Security choices</h2>
+  <dl>
+    <div><dt>No public storage</dt><dd>The bucket blocks all public access. CloudFront signs every request to it, and a bucket policy accepts only this one distribution. Connections that aren't encrypted are refused.</dd></div>
+    <div><dt>No stored keys</dt><dd>GitHub proves who it is with a token that lasts an hour at most. AWS checks that the token came from this repository and the main branch, using GitHub's permanent ID numbers. If someone later claims an old account or repository name, they still can't deploy.</dd></div>
+    <div><dt>Least privilege</dt><dd>The deploy role can write to one bucket and refresh one cache. It can't change the infrastructure, read anything else or grant itself more access.</dd></div>
+    <div><dt>Strict browser rules</dt><dd>The Content Security Policy starts from "allow nothing" and only permits the site's own files. There are no third-party scripts, no trackers and no cookies.</dd></div>
+    <div><dt>Hardened HTTPS</dt><dd>TLS 1.2 or newer, HTTP/3, HSTS for a year, and headers that stop framing, MIME sniffing and access to the camera, microphone and location.</dd></div>
+    <div><dt>A locked-down domain</dt><dd>Only Amazon may issue certificates for it. The domain sends no email, so SPF, DMARC and a null MX record tell mail servers to reject anything that claims to come from it.</dd></div>
+    <div><dt>Pinned dependencies</dt><dd>GitHub Actions are pinned to exact commits, so a compromised tag upstream can't change what runs here.</dd></div>
+    <div><dt>Recoverable deploys</dt><dd>The bucket keeps old versions for 30 days, so a bad deploy can be rolled back.</dd></div>
+    <div><dt>Account hygiene</dt><dd>The root user has MFA and no access keys and isn't used day to day. Admin access goes through IAM Identity Center with MFA. A budget alert emails me if spending climbs.</dd></div>
+  </dl>
+</div></section>
+
+<section class="trade"><div class="in">
+  <h2>What I left out, and why</h2>
+  <dl>
+    <div><dt>A web application firewall</dt><dd>There are no forms, logins or server code, so there's little for WAF rules to protect. CloudFront already includes AWS Shield Standard against common network attacks. If the site gains a backend, a WAF comes first.</dd></div>
+    <div><dt>Access logs</dt><dd>Off for now to keep the cost near zero. They are one setting away when traffic matters.</dd></div>
+  </dl>
+  <p class="cost"><strong>Running cost:</strong> about $0.50 a month for DNS, plus a few cents for storage. At this traffic level, CloudFront stays inside AWS's always-free allowance.</p>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <h2>Want to talk through a design like this?</h2>
+  <div class="reach"><a class="btn" href="https://calendar.app.google/XmXYRoMnPFPt65R2A" target="_blank" rel="noopener noreferrer">Book a 30-minute call</a><a class="btn alt" href="https://github.com/christopherpink1/christopherpink.com" target="_blank" rel="noopener noreferrer">Read the code</a><a class="btn alt" href="/">Back to my site</a></div>
+</div></footer>
+</body>
+</html>

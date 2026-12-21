@@ -113,3 +113,4 @@ footer .in { display: flex; flex-wrap: wrap; justify-content: space-between; ali
 @media (max-width: 700px) { .brand { display: none; } .bar .in { height: 56px; padding-inline: 10px 12px; } .links { width: 100%; justify-content: space-between; gap: 0; } .links a { padding: 12px clamp(5px, 2.2vw, 10px); font-size: clamp(.88rem, 4.1vw, 1.0625rem); white-space: nowrap; } .links a:not(.cta)::after { left: 10px; right: 10px; } .links .cta { margin-left: 0; padding: 9px clamp(9px, 3vw, 16px); } .cover { padding-top: 56px; } }
 @media (max-width: 700px) { .marks .in { grid-template-columns: minmax(0, 1fr); } .marks article:nth-last-child(2) { padding-bottom: 44px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.built { flex-basis: 100%; margin-top: 12px; padding-top: 22px; border-top: 1px solid #454d52; color: #c5d2d7; font-size: 1rem; } .built a { color: #fff; font-weight: 650; } .built a:hover { color: var(--brass); }

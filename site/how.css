@@ -1,0 +1,37 @@
+/* How this site is built */
+.how { padding-top: 64px; }
+.lead { background: radial-gradient(ellipse 70% 120% at 20% 0, #1c2930 0, #0e1519 55%, #06090b 100%) #06090b; color: #fff; padding-block: clamp(56px, 7vw, 104px); }
+.lead h1 { font-size: clamp(2.6rem, 6vw, 5rem); font-stretch: 88%; letter-spacing: -0.025em; line-height: 1; }
+.lead p { margin-top: 22px; max-width: 58ch; font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: #c5d2d7; }
+.score { display: inline-flex; align-items: center; gap: 20px; margin-top: 40px; padding: 16px 26px 16px 20px; border: 2px solid #3c5862; border-radius: 2px; text-decoration: none; line-height: 1.35; }
+.score strong { font-size: 3.2rem; font-weight: 760; font-stretch: 88%; line-height: 1; color: var(--brass); }
+.score span { color: #dbe6ea; } .score:hover { border-color: var(--brass); background: rgba(159,208,222,.08); }
+
+.flow, .choices, .trade { padding-block: clamp(56px, 7vw, 100px); }
+.flow h3 { margin-top: 36px; color: var(--brass-ink); font-size: 1.15rem; }
+.path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 14px; counter-reset: step; }
+.path li { position: relative; padding: 18px 40px 20px 20px; background: var(--fog); border-left: 3px solid var(--coal); }
+.path li + li { margin-left: 22px; }
+.path li:not(:last-child)::after { content: ""; position: absolute; right: -22px; top: 50%; width: 22px; height: 2px; background: var(--coal); }
+.path li:not(:last-child)::before { content: ""; position: absolute; right: -24px; top: calc(50% - 5px); border: 6px solid transparent; border-left: 8px solid var(--coal); border-right: 0; z-index: 1; }
+.path b { display: block; font-size: 1.2rem; font-weight: 720; letter-spacing: -0.01em; }
+.path span { display: block; margin-top: 4px; color: var(--mute); font-size: 1rem; line-height: 1.4; }
+.path li:last-child { background: #06090b; color: #fff; border-left-color: var(--brass); } .path li:last-child span { color: #c5d2d7; }
+.note { margin-top: 28px; max-width: 70ch; font-size: 1.125rem; }
+
+.choices { background: var(--fog); }
+.choices dl, .trade dl { margin-top: 32px; border-bottom: 1px solid var(--line); }
+.choices dl > div, .trade dl > div { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 4px 32px; align-items: baseline; padding-block: 20px; border-top: 1px solid var(--line); }
+.choices dt, .trade dt { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+.choices dd, .trade dd { margin: 0; max-width: 68ch; font-size: 1.0625rem; }
+.cost { margin-top: 28px; max-width: 70ch; font-size: 1.125rem; }
+
+@media (max-width: 860px) {
+  .path { grid-template-columns: minmax(0, 1fr); }
+  .path li + li { margin: 22px 0 0; }
+  .path li:not(:last-child)::after { right: auto; left: 28px; top: 100%; width: 2px; height: 22px; }
+  .path li:not(:last-child)::before { right: auto; left: 23px; top: calc(100% + 14px); border: 6px solid transparent; border-top: 8px solid var(--coal); border-bottom: 0; }
+  .choices dl > div, .trade dl > div { grid-template-columns: minmax(0, 1fr); }
+  .score { gap: 14px; padding: 14px 18px 14px 16px; } .score strong { font-size: 2.6rem; }
+}
+@media (max-width: 700px) { .how { padding-top: 56px; } .how .brand { display: none; } }
