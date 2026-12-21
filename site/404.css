@@ -1,0 +1,7 @@
+@font-face { font-family: "Mona Sans"; src: url("/fonts/mona-sans.woff2") format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+body { margin: 0; min-height: 100vh; display: grid; align-items: center; background: #04070a; color: #fff; font: 400 1.125rem/1.5 "Mona Sans", system-ui, sans-serif; }
+main { padding: 2rem clamp(1.25rem, 6vw, 6rem); }
+h1 { margin: 0 0 .75rem; font-size: clamp(2.25rem, 7vw, 4.5rem); font-weight: 800; line-height: 1.05; }
+p { margin: 0 0 2rem; color: #c3ccd4; }
+a { display: inline-block; padding: .85rem 1.4rem; background: #fff; color: #04070a; font-weight: 650; text-decoration: none; border-radius: 4px; }
+a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
