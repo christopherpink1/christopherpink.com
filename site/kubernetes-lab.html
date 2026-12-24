@@ -15,8 +15,8 @@
 <meta property="og:image" content="https://christopherpink.com/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261224c">
-<link rel="stylesheet" href="how.css?v=20261224c">
+<link rel="stylesheet" href="styles.css?v=20261224d">
+<link rel="stylesheet" href="how.css?v=20261224d">
 </head>
 <body class="how">
 <a class="skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
 
 <header class="lead"><div class="in">
   <h1>A Kubernetes cluster built to be attacked</h1>
-  <p>Every change rebuilds the cluster from scratch, deploys an app and runs seven attacks against it. The change only passes if every attack is stopped.</p>
+  <p>Every change rebuilds the cluster from scratch, deploys an app and runs seven attacks against it. The change only passes if every attack is stopped. <a class="jump" href="#try">Try it yourself</a></p>
   <a class="score" href="https://github.com/christopherpink1/secure-kubernetes-lab/actions/workflows/pipeline.yml" target="_blank" rel="noopener noreferrer"><strong>7/7</strong><span>Attacks stopped<br>See the latest test run</span></a>
 </div></header>
 
@@ -38,13 +38,13 @@
   <table>
     <thead><tr><th scope="col">Attack</th><th scope="col">What stopped it</th><th scope="col">Result</th></tr></thead>
     <tbody>
-      <tr><td>Run a privileged container</td><td>Pod Security Standards</td><td>Refused</td></tr>
-      <tr><td>Deploy an image from an untrusted registry</td><td>Kyverno registry allowlist</td><td>Refused</td></tr>
-      <tr><td>Deploy an unsigned image</td><td>Kyverno signature check</td><td>Refused</td></tr>
-      <tr><td>Reach the database from an unapproved pod</td><td>Network policy</td><td>Blocked</td></tr>
-      <tr><td>Send data out to the internet</td><td>Network policy</td><td>Blocked</td></tr>
-      <tr><td>Read the database password</td><td>RBAC</td><td>Denied</td></tr>
-      <tr><td>Open a shell inside a container</td><td>Falco runtime detection</td><td>Alert raised</td></tr>
+      <tr><td>Run a privileged container<span class="why">A container with full control of the server it runs on</span></td><td>Pod Security Standards</td><td>Refused</td></tr>
+      <tr><td>Deploy an image from an untrusted registry<span class="why">Software pulled from anywhere on the internet</span></td><td>Kyverno registry allowlist</td><td>Refused</td></tr>
+      <tr><td>Deploy an unsigned image<span class="why">Software that skipped the pipeline's security checks</span></td><td>Kyverno signature check</td><td>Refused</td></tr>
+      <tr><td>Reach the database from an unapproved pod<span class="why">A rogue program in the cluster tries to talk to the database</span></td><td>Network policy</td><td>Blocked</td></tr>
+      <tr><td>Send data out to the internet<span class="why">A hijacked app tries to send data out</span></td><td>Network policy</td><td>Blocked</td></tr>
+      <tr><td>Read the database password<span class="why">The web app's account tries to read a secret it doesn't need</span></td><td>RBAC</td><td>Denied</td></tr>
+      <tr><td>Open a shell inside a container<span class="why">Someone breaks in and starts typing commands</span></td><td>Falco runtime detection</td><td>Alert raised</td></tr>
     </tbody>
   </table>
   </div>
@@ -87,10 +87,42 @@
     <li>Images pinned by digest and updated automatically.</li>
     <li>Separate clusters or node pools for different trust levels.</li>
   </ul>
-  <h2 class="sub">Run it yourself</h2>
-  <pre class="cmd"><code>make up       # build the cluster and deploy everything
-make attack   # try to break it
-make down     # delete the cluster</code></pre>
+</div></section>
+
+<section class="try" id="try"><div class="in">
+  <h2>Try it yourself</h2>
+  <p class="note">The cluster doesn't run on this page. You build it in a free workspace in your browser, or on your own computer, then attack it.</p>
+  <div class="ways">
+    <div>
+      <h3>In your browser</h3>
+      <p>Nothing to install. You need a free GitHub account.</p>
+      <ol class="steps">
+        <li>Open the workspace. GitHub builds it in about two minutes.</li>
+        <li>A terminal opens at the bottom of the page. Type <code>make up</code> and press Enter. It takes about five minutes.</li>
+        <li>Type <code>make attack</code>. You should see 6 of 6 attacks stopped.</li>
+      </ol>
+      <a class="launch" href="https://codespaces.new/christopherpink1/secure-kubernetes-lab" target="_blank" rel="noopener noreferrer">Open in GitHub Codespaces</a>
+      <p class="small">Shell detection is skipped in the browser because it needs direct access to a Linux server. GitHub includes free Codespaces hours each month.</p>
+    </div>
+    <div>
+      <h3>On your own computer</h3>
+      <p>You need Docker, kind, kubectl and Helm. On Windows, use WSL. Open a terminal and run:</p>
+      <pre class="cmd"><code>git clone https://github.com/christopherpink1/secure-kubernetes-lab.git
+cd secure-kubernetes-lab
+make up       # about five minutes
+make attack   # 7 of 7 attacks stopped</code></pre>
+      <p class="small">When you're done, <code>make down</code> deletes the cluster.</p>
+    </div>
+  </div>
+
+  <h3 class="again">Try to break it yourself</h3>
+  <p>Paste these into the same terminal, after <code>make up</code> has finished.</p>
+  <dl class="tries">
+    <div><dt>Run an image from the internet</dt><dd><pre class="cmd"><code>kubectl run test -n web --image=nginx</code></pre><p>You get an error that starts with <code>Error from server</code>. The pod is never created.</p></dd></div>
+    <div><dt>Read the database password as the web app</dt><dd><pre class="cmd"><code>kubectl get secret db-credentials -n db --as=system:serviceaccount:web:web-app</code></pre><p>You get <code>Forbidden</code>. The web app's account has no access to it.</p></dd></div>
+    <div><dt>Turn off a control and watch the test catch it</dt><dd><pre class="cmd"><code>kubectl label namespace web pod-security.kubernetes.io/enforce=privileged --overwrite
+make attack</code></pre><p>"Run a privileged container" now fails. Put the control back with <code>kubectl apply -f app/namespaces.yaml</code> and run <code>make attack</code> again.</p></dd></div>
+  </dl>
 </div></section>
 </main>
 

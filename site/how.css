@@ -54,3 +54,34 @@
 .flow h2 + .path { margin-top: 32px; }
 .choices.white { background: #fff; }
 .trade.fog { background: var(--fog); }
+
+/* Try it yourself */
+.results td .why { display: block; margin-top: 4px; color: var(--mute); font-size: .98rem; font-weight: 400; line-height: 1.4; }
+.jump { color: var(--brass); font-weight: 650; }
+.try { padding-block: clamp(64px, 7.5vw, 108px); }
+.try h3 { font-size: 1.4rem; font-weight: 720; letter-spacing: -0.01em; }
+.try p { max-width: 62ch; }
+.try h3 + p { margin-top: 8px; }
+.try code { font: 500 .95em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.try :not(pre) > code { padding: 1px 5px; background: var(--fog); border-radius: 2px; }
+.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; margin-top: 32px; }
+.ways > div { padding-top: 24px; border-top: 3px solid var(--coal); }
+.steps { margin-top: 16px; padding-left: 1.4em; list-style: decimal; }
+.steps li { padding-left: 4px; } .steps li + li { margin-top: 8px; }
+.steps li::marker { font-weight: 720; color: var(--brass-ink); }
+.launch { display: inline-block; margin-top: 20px; padding: 14px 24px; background: var(--coal); color: #fff; border-radius: 2px; font-weight: 680; text-decoration: none; }
+.launch:hover { background: var(--brass-ink); }
+.small { margin-top: 16px; color: var(--mute); font-size: .98rem; }
+.try h3.again { margin-top: clamp(48px, 6vw, 72px); }
+.tries { margin-top: 24px; border-bottom: 1px solid var(--line); }
+.tries > div { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 4px 32px; padding-block: 20px; border-top: 1px solid var(--line); }
+.tries dt { font-size: 1.125rem; font-weight: 700; }
+.tries dd { margin: 0; min-width: 0; }
+.tries .cmd { margin-top: 0; }
+.tries dd p { margin-top: 10px; }
+@media (max-width: 860px) {
+  .ways, .tries > div { grid-template-columns: minmax(0, 1fr); }
+  .ways { gap: 40px; }
+  .tries .cmd { margin-top: 8px; }
+}
+@media (max-width: 700px) { .try .cmd { padding: 16px 18px; font-size: .88rem; } }
