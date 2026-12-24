@@ -118,7 +118,7 @@ footer .in { display: flex; flex-wrap: wrap; justify-content: space-between; ali
 /* Projects: same row layout as Skills, so the page reads as one system. */
 .projects { background: var(--fog); padding-block: clamp(64px, 7.5vw, 108px); }
 .projects dl { margin-top: 32px; border-bottom: 1px solid var(--line); }
-.projects dl > div { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 4px 32px; align-items: baseline; padding-block: 22px; border-top: 1px solid var(--line); }
+.projects dl > div { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 4px 32px; align-items: baseline; padding-block: 20px; border-top: 1px solid var(--line); }
 .projects dt { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
 .projects dd { margin: 0; } .projects dd > p:first-child { max-width: 66ch; font-size: 1.125rem; }
 .proj-links { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 14px; }

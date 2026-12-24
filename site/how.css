@@ -1,14 +1,14 @@
 /* How this site is built */
 .how { padding-top: 64px; }
-.lead { background: radial-gradient(ellipse 70% 120% at 20% 0, #1c2930 0, #0e1519 55%, #06090b 100%) #06090b; color: #fff; padding-block: clamp(56px, 7vw, 104px); }
+.lead { background: radial-gradient(ellipse 70% 120% at 20% 0, #1c2930 0, #0e1519 55%, #06090b 100%) #06090b; color: #fff; padding-block: clamp(64px, 7.5vw, 108px); }
 .lead h1 { font-size: clamp(2.6rem, 6vw, 5rem); font-stretch: 88%; letter-spacing: -0.025em; line-height: 1; }
 .lead p { margin-top: 22px; max-width: 58ch; font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: #c5d2d7; }
 .score { display: inline-flex; align-items: center; gap: 20px; margin-top: 40px; padding: 16px 26px 16px 20px; border: 2px solid #3c5862; border-radius: 2px; text-decoration: none; line-height: 1.35; }
 .score strong { font-size: 3.2rem; font-weight: 760; font-stretch: 88%; line-height: 1; color: var(--brass); }
 .score span { color: #dbe6ea; } .score:hover { border-color: var(--brass); background: rgba(159,208,222,.08); }
 
-.flow, .choices, .trade { padding-block: clamp(56px, 7vw, 100px); }
-.flow h3 { margin-top: 36px; color: var(--brass-ink); font-size: 1.15rem; }
+.flow, .choices, .trade { padding-block: clamp(64px, 7.5vw, 108px); }
+.flow h3 { margin-top: 32px; color: var(--brass-ink); font-size: 1.15rem; }
 .path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 14px; counter-reset: step; }
 .path li { position: relative; padding: 18px 40px 20px 20px; background: var(--fog); border-left: 3px solid var(--coal); }
 .path li + li { margin-left: 22px; }
@@ -38,7 +38,7 @@
 
 /* Kubernetes lab page */
 .flow.alt { background: var(--fog); } .flow.alt .path li { background: #fff; } .flow.alt .path li:last-child { background: #06090b; }
-.results { margin-top: 28px; overflow-x: auto; }
+.results { margin-top: 32px; overflow-x: auto; }
 .results table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 1.0625rem; }
 .results th { text-align: left; font-weight: 700; padding: 0 16px 12px 0; border-bottom: 2px solid var(--coal); }
 .results td { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -49,3 +49,8 @@
 .plain li { position: relative; padding-left: 20px; font-size: 1.0625rem; } .plain li + li { margin-top: 8px; }
 .plain li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--brass-ink); }
 .cmd { margin-top: 20px; padding: 20px 24px; background: #06090b; color: #e6eef1; border-radius: 2px; overflow-x: auto; font: 500 1rem/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+/* Same gap under every section heading; alternate backgrounds on the lab page. */
+.flow h2 + .path { margin-top: 32px; }
+.choices.white { background: #fff; }
+.trade.fog { background: var(--fog); }
