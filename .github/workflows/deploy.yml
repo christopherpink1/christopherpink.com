@@ -38,8 +38,8 @@ jobs:
         env:
           SITE_BUCKET: ${{ secrets.SITE_BUCKET }}
         run: |
-          aws s3 sync site "s3://$SITE_BUCKET" --exclude "*.html" --cache-control "public, max-age=3600" --no-progress
-          aws s3 sync site "s3://$SITE_BUCKET" --exclude "*" --include "*.html" --cache-control "no-cache" --no-progress
+          aws s3 sync site "s3://$SITE_BUCKET" --exclude "*.html" --exclude "*.css" --exclude "*.js" --cache-control "public, max-age=3600" --no-progress
+          aws s3 sync site "s3://$SITE_BUCKET" --exclude "*" --include "*.html" --include "*.css" --include "*.js" --cache-control "no-cache" --no-progress
           aws s3 sync site "s3://$SITE_BUCKET" --delete --size-only --no-progress
 
       - name: Refresh the CloudFront cache
