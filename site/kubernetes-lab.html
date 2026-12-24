@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure Kubernetes lab | Christopher Pink</title>
+<meta name="description" content="A Kubernetes cluster built to be attacked. Seven attacks, from privileged containers to unsigned images, all stopped and retested on every change.">
+<link rel="canonical" href="https://christopherpink.com/kubernetes-lab.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Christopher Pink">
+<meta property="og:url" content="https://christopherpink.com/kubernetes-lab.html">
+<meta property="og:title" content="Secure Kubernetes lab | Christopher Pink">
+<meta property="og:description" content="A cluster built to be attacked. Seven attacks, all stopped, retested on every change.">
+<meta property="og:image" content="https://christopherpink.com/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="how.css">
+</head>
+<body class="how">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Site"><div class="in">
+  <a class="brand" href="/">Christopher Pink</a>
+  <div class="links"><a href="/">Home</a><a href="https://github.com/christopherpink1/secure-kubernetes-lab" target="_blank" rel="noopener noreferrer">Code</a><a class="cta" href="https://calendar.app.google/XmXYRoMnPFPt65R2A" target="_blank" rel="noopener noreferrer">Book a call</a></div>
+</div></nav>
+
+<header class="lead"><div class="in">
+  <h1>A Kubernetes cluster built to be attacked</h1>
+  <p>Every change rebuilds the cluster from scratch, deploys an app and runs seven attacks against it. The change only passes if every attack is stopped.</p>
+  <a class="score" href="https://github.com/christopherpink1/secure-kubernetes-lab/actions/workflows/pipeline.yml" target="_blank" rel="noopener noreferrer"><strong>7/7</strong><span>Attacks stopped<br>See the latest test run</span></a>
+</div></header>
+
+<main id="main">
+<section class="flow"><div class="in">
+  <h2>The attacks</h2>
+  <div class="results" role="region" aria-label="Attack results" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">Attack</th><th scope="col">What stopped it</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+      <tr><td>Run a privileged container</td><td>Pod Security Standards</td><td>Refused</td></tr>
+      <tr><td>Deploy an image from an untrusted registry</td><td>Kyverno registry allowlist</td><td>Refused</td></tr>
+      <tr><td>Deploy an unsigned image</td><td>Kyverno signature check</td><td>Refused</td></tr>
+      <tr><td>Reach the database from an unapproved pod</td><td>Network policy</td><td>Blocked</td></tr>
+      <tr><td>Send data out to the internet</td><td>Network policy</td><td>Blocked</td></tr>
+      <tr><td>Read the database password</td><td>RBAC</td><td>Denied</td></tr>
+      <tr><td>Open a shell inside a container</td><td>Falco runtime detection</td><td>Alert raised</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Before attacking, the test proves the app works: the page loads, the web app reaches its database and it can read its own settings. A "blocked" result can't come from a broken app.</p>
+</div></section>
+
+<section class="flow alt"><div class="in">
+  <h2>What runs on every change</h2>
+  <ol class="path">
+    <li><b>Lint and test</b><span>Scripts, manifests and policy unit tests</span></li>
+    <li><b>Build and scan</b><span>Images checked for critical vulnerabilities</span></li>
+    <li><b>Sign</b><span>Keyless signature, only for images that passed</span></li>
+    <li><b>Build and attack</b><span>New cluster, security stack, app, seven attacks</span></li>
+  </ol>
+  <p class="note">Only scanned images get signed, and the cluster only runs signed images. So only scanned images can run.</p>
+</div></section>
+
+<section class="choices"><div class="in">
+  <h2>The controls</h2>
+  <dl>
+    <div><dt>Pod Security Standards</dt><dd>Built into Kubernetes. Refuses privileged containers, root users and host access, the usual first steps in escaping a container.</dd></div>
+    <div><dt>Default-deny networking</dt><dd>Every pod starts with no network access. Only three paths are open: name lookups, visitors to the web app, and the web app to its database.</dd></div>
+    <div><dt>Trusted, signed images</dt><dd>Kyverno only admits images from this project's registry, signed by this project's own pipeline. Even someone who can push to the registry can't get an image into the cluster.</dd></div>
+    <div><dt>No stored keys</dt><dd>Images are signed with a short-lived certificate tied to the pipeline run, and the signature is recorded in a public log. There is no signing key to steal.</dd></div>
+    <div><dt>Least-privilege access</dt><dd>App accounts get no API tokens by default. The web app can read one settings file and nothing else.</dd></div>
+    <div><dt>Runtime detection</dt><dd>Prevention can fail, so Falco watches what containers do and raises an alert when anyone opens a shell inside an app.</dd></div>
+  </dl>
+</div></section>
+
+<section class="trade"><div class="in">
+  <h2>What I left out, and why</h2>
+  <dl>
+    <div><dt>A service mesh</dt><dd>Mutual TLS between pods adds a lot of moving parts for a two-service app. Network policies already limit who can talk to whom.</dd></div>
+    <div><dt>An external secrets manager</dt><dd>The database password is generated inside the cluster at deploy time and never stored in the code. In production it would come from a managed secrets service.</dd></div>
+  </dl>
+  <h2 class="sub">What I'd change in production</h2>
+  <ul class="plain">
+    <li>A managed cluster such as Amazon EKS, with a private API endpoint and audit logs.</li>
+    <li>Runtime alerts sent to a SIEM and an on-call rotation, not just logged.</li>
+    <li>Images pinned by digest and updated automatically.</li>
+    <li>Separate clusters or node pools for different trust levels.</li>
+  </ul>
+  <h2 class="sub">Run it yourself</h2>
+  <pre class="cmd"><code>make up       # build the cluster and deploy everything
+make attack   # try to break it
+make down     # delete the cluster</code></pre>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <h2>Want to talk through a design like this?</h2>
+  <div class="reach"><a class="btn" href="https://calendar.app.google/XmXYRoMnPFPt65R2A" target="_blank" rel="noopener noreferrer">Book a 30-minute call</a><a class="btn alt" href="https://github.com/christopherpink1/secure-kubernetes-lab" target="_blank" rel="noopener noreferrer">Read the code</a><a class="btn alt" href="/">Back to my site</a></div>
+</div></footer>
+</body>
+</html>

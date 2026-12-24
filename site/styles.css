@@ -114,3 +114,16 @@ footer .in { display: flex; flex-wrap: wrap; justify-content: space-between; ali
 @media (max-width: 700px) { .marks .in { grid-template-columns: minmax(0, 1fr); } .marks article:nth-last-child(2) { padding-bottom: 44px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .built { flex-basis: 100%; margin-top: 12px; padding-top: 22px; border-top: 1px solid #454d52; color: #c5d2d7; font-size: 1rem; } .built a { color: #fff; font-weight: 650; } .built a:hover { color: var(--brass); }
+
+/* Projects: proof, kept short. Details live on each project's page. */
+.projects { background: #06090b; color: #fff; padding-block: clamp(64px, 7.5vw, 108px); }
+.proj-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 5vw, 72px); margin-top: 32px; }
+.proj-list article { padding-top: 22px; border-top: 2px solid var(--brass); }
+.proj-list h3 { font-size: 1.75rem; }
+.proj-list p { margin-top: 10px; max-width: 44ch; color: #c5d2d7; font-size: 1.125rem; }
+.proj-links { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.proj-list .proj-links a { color: #fff; font-weight: 680; text-decoration-color: var(--brass); text-decoration-thickness: 2px; }
+.proj-list .proj-links a:hover { color: var(--brass); }
+@media (max-width: 860px) { .proj-list { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+@media (max-width: 700px) { .links a.wide { display: none; } }
+@media (max-width: 340px) { .links a { font-size: .84rem; } }
