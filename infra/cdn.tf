@@ -30,6 +30,7 @@ resource "aws_cloudfront_response_headers_policy" "security" {
         "style-src 'self'",
         "img-src 'self'",
         "font-src 'self'",
+        "media-src 'self'",
         "connect-src 'self'",
         "base-uri 'none'",
         "form-action 'none'",

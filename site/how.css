@@ -85,3 +85,8 @@
   .tries .cmd { margin-top: 8px; }
 }
 @media (max-width: 700px) { .try .cmd { padding: 16px 18px; font-size: .88rem; } }
+
+/* Recorded run */
+.run { margin: 16px 0 0; max-width: 960px; }
+.run video { display: block; width: 100%; height: auto; background: #06090b; border-radius: 2px; }
+.run figcaption { margin-top: 10px; color: var(--mute); font-size: .98rem; }
