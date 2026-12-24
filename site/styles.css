@@ -90,7 +90,7 @@ html { scroll-padding-top: 62px; }
 .exp li ul { margin-top: 12px; } .exp li li { display: block; position: relative; padding: 0 0 0 20px; border: 0; max-width: 66ch; } .exp li li + li { margin-top: 6px; } .exp li li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--brass-ink); }
 .exp .now h3 { font-size: 1.75rem; } .exp .now > span { color: var(--coal); font-weight: 600; padding-top: 8px; }
 
-.skills { background: var(--fog); padding-block: clamp(64px, 7.5vw, 108px); }
+.skills { background: #fff; padding-block: clamp(64px, 7.5vw, 108px); }
 .skills dl { margin-top: 32px; border-bottom: 1px solid var(--line); }
 .skills dl > div { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 4px 32px; align-items: baseline; padding-block: 20px; border-top: 1px solid var(--line); }
 .skills dt { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; } .skills dd { margin: 0; max-width: 70ch; font-size: 1.125rem; }
@@ -115,15 +115,13 @@ footer .in { display: flex; flex-wrap: wrap; justify-content: space-between; ali
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .built { flex-basis: 100%; margin-top: 12px; padding-top: 22px; border-top: 1px solid #454d52; color: #c5d2d7; font-size: 1rem; } .built a { color: #fff; font-weight: 650; } .built a:hover { color: var(--brass); }
 
-/* Projects: proof, kept short. Details live on each project's page. */
-.projects { background: #06090b; color: #fff; padding-block: clamp(64px, 7.5vw, 108px); }
-.proj-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 5vw, 72px); margin-top: 32px; }
-.proj-list article { padding-top: 22px; border-top: 2px solid var(--brass); }
-.proj-list h3 { font-size: 1.75rem; }
-.proj-list p { margin-top: 10px; max-width: 44ch; color: #c5d2d7; font-size: 1.125rem; }
-.proj-links { display: flex; flex-wrap: wrap; gap: 10px 26px; }
-.proj-list .proj-links a { color: #fff; font-weight: 680; text-decoration-color: var(--brass); text-decoration-thickness: 2px; }
-.proj-list .proj-links a:hover { color: var(--brass); }
-@media (max-width: 860px) { .proj-list { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+/* Projects: same row layout as Skills, so the page reads as one system. */
+.projects { background: var(--fog); padding-block: clamp(64px, 7.5vw, 108px); }
+.projects dl { margin-top: 32px; border-bottom: 1px solid var(--line); }
+.projects dl > div { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 4px 32px; align-items: baseline; padding-block: 22px; border-top: 1px solid var(--line); }
+.projects dt { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+.projects dd { margin: 0; } .projects dd > p:first-child { max-width: 66ch; font-size: 1.125rem; }
+.proj-links { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 14px; }
+@media (max-width: 860px) { .projects dl > div { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 700px) { .links a.wide { display: none; } }
 @media (max-width: 340px) { .links a { font-size: .84rem; } }
